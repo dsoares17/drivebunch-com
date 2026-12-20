@@ -94,15 +94,12 @@
   .statement { background: #e8edf4; color: #000; padding: 96px 0; }
   .statement .h-st { font-size: 34px; line-height: 1.02; max-width: 1000px; }
 
-  /* Founder Badge (real FounderBadge.tsx art) */
-  .badge-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-  .fb-pill { display: inline-flex; align-items: center; overflow: hidden; border-radius: 999px; border: 1.5px solid var(--white); color: var(--white); height: 52px; padding: 0 21px; }
-  .fb-pill svg { display: block; }
-  .fb-icon { height: 26px; width: auto; }
-  .fb-expand { display: inline-flex; overflow: hidden; max-width: 102px; opacity: 1; margin-left: 8px; }
-  .fb-expand svg { height: 26px; width: auto; }
-  .spots { margin: 0; font-size: 18px; color: var(--app-text); }
-  .spots b { font-size: 22px; }
+  /* Download section: live total of cars logged (replaced the founder countdown 2026-12-20) */
+  .get-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+  .cars-total { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cars-total[hidden] { display: none; }
+  .cars-num { margin: 0; font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .cars-label { margin: 0; font-size: 16px; color: var(--grey); }
   .small { font-size: 13px; color: var(--dim); margin: 0; }
 
   footer .wrap { padding-top: 40px; padding-bottom: 40px; border-top: 1px solid #141414; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; }
@@ -120,8 +117,6 @@
   .farm .ring { --p: 0; }
   .fgo .row { transition: opacity .45s var(--d), transform .45s var(--d); }
   .fgo .ring { transition: --p 1s ease calc(var(--d) + .15s); }
-  .barm .fb-expand { max-width: 0; opacity: 0; margin-left: 0; }
-  .bgo .fb-expand { transition: max-width 620ms ease-out .5s, opacity 420ms ease-out .5s, margin-left 620ms ease-out .5s; }
 
   @media (min-width: 900px) {
     .wrap { padding: 0 48px; }
@@ -134,6 +129,7 @@
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
     .txt { align-items: flex-start; text-align: left; }
     .h2 { font-size: 56px; line-height: 1; }
+    .cars-num { font-size: 88px; }
     .flip .txt { order: 2; }
     .statement { padding: 160px 0; }
     .statement .h-st { font-size: 76px; line-height: .98; }
@@ -289,14 +285,12 @@
   </div>
 </section>
 
-<section class="sec" id="download" data-sec="badge">
-  <div class="wrap badge-wrap">
-    <span id="founder-badge" class="fb-pill" role="img" aria-label="DriveBunch Founder Badge">
-      <svg aria-hidden viewBox="217.03 610.34 356.40 133.18" class="fb-icon" fill="currentColor"><path d="M244.72 640.45 L244.72 715.24 L276.48 715.24 C286.79 715.24 294.59 712.27 299.88 706.34 C305.18 700.41 307.82 690.91 307.82 677.84 C307.82 664.78 305.18 655.28 299.88 649.35 C294.59 643.42 286.79 640.45 276.48 640.45 L244.72 640.45 M322.94 628.85 C332.08 638.98 336.66 655.31 336.66 677.84 C336.66 700.38 332.08 716.71 322.94 726.83 C313.79 736.96 300.21 742.02 282.19 742.02 L218.53 742.02 L218.53 613.66 L282.19 613.66 C300.21 613.66 313.79 618.73 322.94 628.85Z"/><path d="M446.61 711.19 C448.42 709.10 449.33 705.89 449.33 701.57 C449.33 697.14 448.44 693.91 446.68 691.87 C444.92 689.83 441.99 688.81 437.91 688.81 L392.91 688.81 L392.91 714.34 L437.91 714.34 C441.90 714.34 444.80 713.29 446.61 711.19 M443.76 661.48 C445.43 659.69 446.26 656.87 446.26 653.03 C446.26 649.08 445.43 646.23 443.76 644.49 C442.08 642.76 439.48 641.89 435.95 641.89 L392.91 641.89 L392.91 664.18 L435.95 664.18 C439.48 664.18 442.08 663.28 443.76 661.48 M479.63 682.97 C482.74 687.82 484.29 694.98 484.29 704.45 C484.29 717.04 481.53 726.45 476.00 732.68 C470.48 738.91 461.54 742.02 449.19 742.02 L361.15 742.02 L361.15 613.66 L446.82 613.66 C469.39 613.66 480.67 624.75 480.67 646.92 C480.67 660.23 476.07 668.62 466.88 672.09 L466.88 673.17 C472.26 674.85 476.51 678.11 479.63 682.97Z"/><path d="M536.21 618.47 L525.60 618.47 L525.60 642.40 L519.36 642.40 L519.36 618.47 L508.78 618.47 L508.78 611.84 L536.21 611.84 L536.21 618.47Z"/><path d="M571.93 642.40 L565.70 642.40 L565.70 619.42 L565.53 619.42 L557.77 642.40 L552.73 642.40 L544.87 619.12 L544.67 619.12 L544.67 642.40 L538.73 642.40 L538.73 611.84 L548.65 611.84 L555.18 632.00 L555.38 632.00 L561.82 611.84 L571.93 611.84 L571.93 642.40Z"/></svg>
-      <span class="fb-expand"><svg aria-hidden viewBox="603.02 608.33 532.24 137.03" fill="currentColor"><path d="M619.92 623.83 L619.92 636.69 L662.67 636.69 L662.67 648.32 L619.92 648.32 L619.92 670.02 L604.52 670.02 L604.52 611.55 L664.39 611.55 L664.39 623.83 L619.92 623.83Z"/><path d="M725.86 654.50 C729.55 651.37 731.39 646.79 731.39 640.79 C731.39 634.78 729.55 630.21 725.86 627.07 C722.18 623.93 716.84 622.36 709.85 622.36 C702.86 622.36 697.52 623.93 693.84 627.07 C690.15 630.21 688.31 634.78 688.31 640.79 C688.31 646.79 690.15 651.37 693.84 654.50 C697.52 657.64 702.86 659.21 709.85 659.21 C716.84 659.21 722.18 657.64 725.86 654.50 M738.23 617.61 C744.97 622.80 748.34 630.52 748.34 640.79 C748.34 651.05 744.97 658.78 738.23 663.96 C731.48 669.15 722.02 671.74 709.85 671.74 C697.67 671.74 688.21 669.15 681.47 663.96 C674.73 658.78 671.36 651.05 671.36 640.79 C671.36 630.52 674.73 622.80 681.47 617.61 C688.21 612.42 697.67 609.83 709.85 609.83 C722.02 609.83 731.48 612.42 738.23 617.61Z"/><path d="M825.33 611.55 L825.33 645.95 C825.33 655.23 822.39 661.85 816.52 665.81 C810.65 669.77 802.29 671.74 791.42 671.74 C780.56 671.74 772.19 669.77 766.32 665.81 C760.45 661.85 757.51 655.23 757.51 645.95 L757.51 611.55 L772.91 611.55 L772.91 645.70 C772.91 650.51 774.52 653.96 777.74 656.06 C780.96 658.16 785.52 659.21 791.42 659.21 C797.26 659.21 801.81 658.16 805.06 656.06 C808.31 653.96 809.93 650.51 809.93 645.70 L809.93 611.55 L825.33 611.55Z"/><path d="M904.69 611.55 L904.69 670.02 L887.00 670.02 L851.62 629.89 L851.21 629.89 L851.21 670.02 L836.55 670.02 L836.55 611.55 L854.65 611.55 L889.54 651.19 L889.95 651.19 L889.95 611.55 L904.69 611.55Z"/><path d="M931.31 623.75 L931.31 657.82 L949.98 657.82 C956.04 657.82 960.63 656.47 963.74 653.77 C966.85 651.06 968.41 646.74 968.41 640.79 C968.41 634.84 966.85 630.51 963.74 627.80 C960.63 625.10 956.04 623.75 949.98 623.75 L931.31 623.75 M977.30 618.47 C982.67 623.08 985.36 630.52 985.36 640.79 C985.36 651.05 982.67 658.49 977.30 663.10 C971.92 667.72 963.93 670.02 953.34 670.02 L915.91 670.02 L915.91 611.55 L953.34 611.55 C963.93 611.55 971.92 613.85 977.30 618.47Z"/><path d="M1009.93 634.40 L1052.60 634.40 L1052.60 645.45 L1009.93 645.45 L1009.93 658.23 L1055.22 658.23 L1055.22 670.03 L994.53 670.03 L994.53 611.55 L1054.24 611.55 L1054.24 623.34 L1009.93 623.34 L1009.93 634.40Z"/><path d="M1114.93 635.95 C1116.18 634.86 1116.81 633.14 1116.81 630.79 C1116.81 628.50 1116.18 626.79 1114.93 625.68 C1113.67 624.56 1111.68 624.00 1108.95 624.00 L1080.53 624.00 L1080.53 637.59 L1108.95 637.59 C1111.68 637.59 1113.67 637.05 1114.93 635.95 M1135.16 670.02 L1117.22 670.02 L1104.77 649.30 L1080.53 649.30 L1080.53 670.02 L1065.13 670.02 L1065.13 611.55 L1111.90 611.55 C1119.60 611.55 1125.17 613.05 1128.61 616.05 C1132.05 619.06 1133.77 623.72 1133.77 630.06 C1133.77 635.08 1132.61 638.85 1130.29 641.36 C1127.96 643.87 1124.76 645.56 1120.66 646.44 L1120.66 647.01 L1135.16 670.02Z"/><path d="M653.71 729.32 C654.99 728.20 655.63 726.44 655.63 724.04 C655.63 721.64 654.99 719.88 653.71 718.76 C652.42 717.64 650.39 717.08 647.60 717.08 L619.92 717.08 L619.92 731.00 L647.60 731.00 C650.39 731.00 652.42 730.44 653.71 729.32 M651.99 705.57 C653.10 704.62 653.66 703.07 653.66 700.94 C653.66 698.87 653.09 697.35 651.94 696.40 C650.80 695.44 649.02 694.96 646.62 694.96 L619.92 694.96 L619.92 707.00 L646.62 707.00 C649.08 707.00 650.87 706.53 651.99 705.57 M669.92 715.36 C671.64 717.60 672.50 720.87 672.50 725.19 C672.50 730.92 670.89 735.18 667.67 737.96 C664.45 740.75 659.29 742.14 652.19 742.14 L604.52 742.14 L604.52 683.66 L651.04 683.66 C663.93 683.66 670.37 688.69 670.37 698.73 C670.37 704.96 667.89 708.83 662.92 710.36 L662.92 710.77 C665.87 711.59 668.20 713.12 669.92 715.36Z"/><path d="M725.90 719.70 L714.76 696.93 L714.27 696.93 L703.21 719.70 L725.90 719.70 M731.63 731.49 L697.40 731.49 L692.24 742.14 L675.20 742.14 L704.85 683.66 L724.51 683.66 L753.99 742.14 L736.88 742.14 L731.63 731.49Z"/><path d="M775.70 695.87 L775.70 729.94 L794.37 729.94 C800.43 729.94 805.02 728.58 808.13 725.88 C811.24 723.18 812.80 718.85 812.80 712.90 C812.80 706.95 811.24 702.62 808.13 699.92 C805.02 697.22 800.43 695.87 794.37 695.87 L775.70 695.87 M821.69 690.58 C827.06 695.20 829.75 702.64 829.75 712.90 C829.75 723.17 827.06 730.61 821.69 735.22 C816.31 739.83 808.32 742.14 797.73 742.14 L760.30 742.14 L760.30 683.66 L797.73 683.66 C808.32 683.66 816.31 685.97 821.69 690.58Z"/><path d="M911.73 742.14 L900.35 742.14 L900.35 734.69 C897.67 737.85 894.33 740.17 890.32 741.65 C886.30 743.12 881.48 743.86 875.86 743.86 C863.41 743.86 853.79 741.28 846.99 736.12 C840.19 730.96 836.80 723.22 836.80 712.90 C836.80 702.58 840.15 694.84 846.87 689.68 C853.58 684.52 863.06 681.94 875.29 681.94 C886.86 681.94 895.63 683.89 901.58 687.80 C907.53 691.70 910.81 696.96 911.41 703.56 L893.14 703.56 C892.49 701.22 890.82 699.11 888.15 697.26 C885.47 695.40 881.19 694.47 875.29 694.47 C868.30 694.47 862.96 696.04 859.28 699.18 C855.59 702.32 853.75 706.90 853.75 712.90 C853.75 719.13 855.62 723.82 859.36 726.99 C863.10 730.16 868.63 731.74 875.94 731.74 C882.00 731.74 886.52 730.66 889.50 728.50 C892.47 726.35 894.13 723.77 894.45 720.76 L877.17 720.76 L877.17 710.03 L911.73 710.03 L911.73 742.14Z"/><path d="M938.27 706.51 L980.94 706.51 L980.94 717.57 L938.27 717.57 L938.27 730.35 L983.56 730.35 L983.56 742.14 L922.87 742.14 L922.87 683.66 L982.58 683.66 L982.58 695.46 L938.27 695.46 L938.27 706.51Z"/></svg></span>
-    </span>
-    <p class="spots"><b data-founder-remaining>39</b> of <span data-founder-total>100</span> left</p>
-    <p class="lede" style="max-width:420px">The first 100 members get the Founder Badge on their profile, for good. It doesn't come back once they're gone.</p>
+<section class="sec" id="download">
+  <div class="wrap get-wrap">
+    <div class="cars-total" data-cars hidden>
+      <p class="cars-num" data-cars-n>0</p>
+      <p class="cars-label">cars logged on DriveBunch so far</p>
+    </div>
     <h2 class="wide h2" style="margin-top:40px">Start your garage.</h2>
     <div class="ctas" style="justify-content:center">
       <a href="https://apps.apple.com/app/id6799385437" target="_blank" rel="noopener" class="appstore-badge" aria-label="Download on the App Store">
@@ -329,7 +323,7 @@
       </a>
       <a class="web" href="https://app.drivebunch.com">On Android? Open the web app</a>
     </div>
-    <p class="small">Free. Sign in with Google or email, or with Apple on iPhone.</p>
+    <p class="small">Coming soon to Google Play.</p>
   </div>
 </section>
 </main>
@@ -358,38 +352,70 @@
     });
   })();
 
-  // Live founder-badge count. Reads the public, read-only aggregate RPC
-  // public.founder_badge_stats, which returns only { claimed, remaining, total }.
-  // The markup ships with the last-known numbers so the page never shows a blank.
-  var founderRemaining = null;
+  // Live total of cars logged. Reads public.public_cars_logged(), which returns one
+  // aggregate number (driven cars) and nothing about people. The block stays hidden until
+  // the number arrives, so the page never shows a stale or made-up figure.
   (function () {
     var SUPABASE_URL = 'https://hjkfgrgelxtnfopbelqq.supabase.co';
     var SUPABASE_KEY = 'sb_publishable_EbM7eFFsdyuM5UJmVrVMwg_eIoV7JxC'; // public by design, safe client-side
+    var box = document.querySelector('[data-cars]');
+    var num = document.querySelector('[data-cars-n]');
+    var section = document.getElementById('download');
+    if (!box || !num || !section) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canWatch = 'IntersectionObserver' in window;
+    var total = null, played = false, inView = false;
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    function play() {
+      if (played || total === null) return;
+      played = true;
+      if (reduce) { num.textContent = fmt(total); return; }
+      var start = null;
+      function step(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / 1600);
+        var e = 1 - Math.pow(1 - k, 3);
+        num.textContent = fmt(Math.round(total * e));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
     function load() {
-      fetch(SUPABASE_URL + '/rest/v1/rpc/founder_badge_stats', {
+      fetch(SUPABASE_URL + '/rest/v1/rpc/public_cars_logged', {
         method: 'POST',
         headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: '{}'
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
-      }).then(function (data) {
-        var row = Array.isArray(data) ? data[0] : data;
-        if (!row) return;
-        founderRemaining = row.remaining;
-        var el = document.querySelector('[data-founder-remaining]');
-        if (el && !el.dataset.counting) el.textContent = row.remaining;
-        document.querySelectorAll('[data-founder-total]').forEach(function (t) { t.textContent = row.total; });
+      }).then(function (n) {
+        n = parseInt(n, 10);
+        if (!(n > 0)) return;
+        total = n;
+        box.hidden = false;
+        if (played) { num.textContent = fmt(total); return; }
+        if (reduce || !canWatch || inView) play();
       }).catch(function (err) {
-        console.warn('[founder-badge] live count unavailable, showing fallback', err);
+        console.warn('[cars-logged] live total unavailable, hiding it', err);
       });
+    }
+    if (canWatch) {
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          inView = true;
+          play();
+          watch.disconnect();
+        });
+      }, { threshold: 0.3 });
+      watch.observe(section);
     }
     load();
     setInterval(load, 60000);
   })();
 
-  // Scroll moments: each app card opens into its screen, the garage fills in,
-  // and the Founder Badge counts down and expands. Skipped for reduced motion.
+  // Scroll moments: each app card opens into its screen and the garage fills in.
+  // Skipped for reduced motion.
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) return;
@@ -411,12 +437,12 @@
       }, delay);
     }
 
-    var plan = { track: ['arm', 'farm'], photos: ['arm'], comm: ['arm'], badge: ['barm'] };
-    var next = { arm: 'go', farm: 'fgo', barm: 'bgo' };
+    var plan = { track: ['arm', 'farm'], photos: ['arm'], comm: ['arm'] };
+    var next = { arm: 'go', farm: 'fgo' };
     var sections = document.querySelectorAll('[data-sec]');
     sections.forEach(function (s) {
       var id = s.getAttribute('data-sec');
-      s._t = id === 'badge' ? s.querySelector('.badge-wrap') : s.querySelector('.vis');
+      s._t = s.querySelector('.vis');
       plan[id].forEach(function (c) { s._t.classList.add(c); });
     });
 
@@ -428,11 +454,6 @@
         if (id === 'track') {
           var g = s.querySelector('[data-count-to]');
           countTo(g, 0, parseInt(g.getAttribute('data-count-to'), 10), 1400, 900);
-        }
-        if (id === 'badge') {
-          var b = s.querySelector('[data-founder-remaining]');
-          var fallback = parseInt(b.textContent, 10);
-          countTo(b, 100, function () { return founderRemaining === null ? fallback : founderRemaining; }, 1800, 300);
         }
         io.unobserve(s);
       });
